@@ -35,8 +35,10 @@ Besides being a real tool for exam preparation, the project is a practical study
 
 | Document | Purpose |
 |---|---|
-| [docs/project-brief.md](docs/project-brief.md) | Goals, scope, phases, open questions |
+| [docs/project-brief.md](docs/project-brief.md) | Goals, scope, sources, architecture, phases |
+| [docs/task-schema.md](docs/task-schema.md) | Structure of a task file |
 | [docs/adr/](docs/adr/) | Architecture Decision Records — *why* things are built this way |
+| [docs/task-schema.md](docs/task-schema.md) | Structure of a task file |
 | [docs/setup.md](docs/setup.md) | How to reproduce the development environment |
 | [docs/environment.md](docs/environment.md) | Recorded baseline of the reference machine |
 | [CLAUDE.md](CLAUDE.md) | Context and working rules for Claude Code |

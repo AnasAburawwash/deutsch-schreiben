@@ -27,6 +27,10 @@ Phase 1 — Foundation. See the phase table in `docs/project-brief.md`.
 - **Never commit licensed content.** Book material lives in the private content
   directory (see ADR 0002). Do not copy it into tracked files, examples, tests,
   or commit messages.
+- **Source authority (ADR 0004):** official telc > publisher > course material /
+  third party. Higher level wins; grading uses only official criteria.
+- **Task format:** tasks follow `docs/task-schema.md`. Non-DTZ formats are handled
+  with the DTZ approach and get a `format_note` — never silently forced into DTZ.
 - **Review gate:** never mark a generated answer as `reviewed` — only the owner does.
 - **Language:** code, docs, ADRs, commits and issues in English;
   exam content (tasks, answers, phrases) in German.
