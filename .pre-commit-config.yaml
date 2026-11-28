@@ -1,0 +1,27 @@
+# pre-commit configuration — runs before every `git commit`.
+# Setup:   uv tool install pre-commit && pre-commit install
+# Manual:  pre-commit run --all-files
+# Update:  pre-commit autoupdate   (pins the newest hook versions below)
+
+repos:
+  # 1. Project-specific guard: no licensed/private content (ADR 0002)
+  - repo: local
+    hooks:
+      - id: no-licensed-content
+        name: Block licensed / private content
+        entry: python3 scripts/hooks/check_no_licensed_content.py
+        language: system            # uses system python3, standard library only
+        pass_filenames: true
+
+  # 2. General hygiene hooks from the official collection
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0                     # run `pre-commit autoupdate` to move to the latest
+    hooks:
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]      # nothing above 1 MB
+      - id: check-yaml
+      - id: check-merge-conflict
+      - id: detect-private-key      # blocks committed SSH/TLS private keys
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+        args: ["--markdown-linebreak-ext=md"]

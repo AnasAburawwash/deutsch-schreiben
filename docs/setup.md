@@ -78,7 +78,22 @@ cd deutsch-schreiben
 code .                                     # bottom-left must show "WSL: Ubuntu"
 ```
 
-## 6. Python environment
+## 6. Pre-commit checks
+
+Blocks licensed/private content and other mistakes before every commit
+(see ADR 0002 and `.pre-commit-config.yaml`).
+
+```bash
+uv tool install pre-commit      # CLI in its own isolated environment
+pre-commit install              # registers the hook in .git/hooks/
+pre-commit autoupdate           # pins the newest hook versions
+pre-commit run --all-files      # first full run
+```
+
+`uv tool install` installs a command-line tool globally for your user, isolated
+from any project environment (like `pipx`).
+
+## 7. Python environment
 
 *Added once `pyproject.toml` exists (Phase 2).*
 
