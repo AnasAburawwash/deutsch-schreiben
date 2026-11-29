@@ -4,7 +4,7 @@
 
 ## Current phase
 
-**Phase 1 — Foundation** (≈ 80 %). Next thread: **GitHub & board**.
+**Phase 1 — Foundation** (≈ 95 %). Next thread: **Claude Code in WSL**.
 
 ## Done
 
@@ -32,6 +32,17 @@
 - Licensed copies removed from the Windows handoff folder, from Adobe Scan cloud,
   and from Claude's workspace
 
+### GitHub
+- `gh` installed and authenticated in WSL (HTTPS, git credential helper, `project` scope)
+- Public repo [`AnasAburawwash/deutsch-schreiben`](https://github.com/AnasAburawwash/deutsch-schreiben),
+  MIT license; private repo `AnasAburawwash/deutsch-schreiben-private` (visibility checked)
+- Pre-push checks passed: guard on all files, no private paths in the public history,
+  private repo tracks only pointers, inventory and ground-truth YAMLs
+- ADR 0002 **Accepted** (scope of the private repo clarified; ADR 0003 not changed)
+- Projects board (private, user-level) with 7 milestones, 4 labels, 38 issues
+  (9 closed for finished work). Created by `scripts/github/bootstrap.py` from
+  `scripts/github/backlog.yaml`; re-runnable, existing items are skipped
+
 ### Claude project
 - Project "deutsch-schreiben" with instructions; handoff folder linked as context
 
@@ -39,19 +50,24 @@
 
 | # | Step | Thread |
 |---|---|---|
-| 1 | Install/auth `gh`; create public `deutsch-schreiben` and private `deutsch-schreiben-private`; first push of both | GitHub & board |
-| 2 | ADR 0002 → Accepted (after the private repo is on GitHub) | GitHub & board |
-| 3 | Add the public GitHub repo to the Claude project context | GitHub & board |
-| 4 | GitHub Projects board: milestones per phase, issues for open tasks, done work as closed issues | GitHub & board |
-| 5 | Install Claude Code in WSL; first session with CLAUDE.md | Claude Code in WSL |
+| 1 | Add the public GitHub repo to the Claude project context (claude.ai project settings) | owner, any time |
+| 2 | Install Claude Code in WSL; first session with CLAUDE.md | Claude Code in WSL |
+| 3 | Phase 2 — Extraction: start with sample tasks in `examples/` and the OCR benchmark | later |
+
+Tracking now lives on the GitHub board; this table only shows the next few steps.
 
 ## Open items
 
-- **Owner:** verify the 4 ground-truth YAMLs against the photos (`verified_by_owner: false`) — before Phase 2
-- Exact title / URL of the official telc document `5010-B00-020101`
+- **Owner:** verify the 4 ground-truth YAMLs against the photos (`verified_by_owner: false`) — before Phase 2 (GitHub issue)
+- Exact title / URL of the official telc document `5010-B00-020101` (GitHub issue)
 - Open questions of later phases: see [project-brief.md](project-brief.md)
 
 ## Known quirks
+
+- **GitHub:** the `gh` token lives in `~/.config/gh/`, never in a repo. The repo is public, so
+  issues, milestones and labels are public; the board itself is private. Keep issue text
+  generic (no licensed content).
+- **Private repo scope:** the USB drive holds the only copy of the raw licensed files (DVC remote).
 
 - **Handoff workflow:** Claude writes to `C:\Projects\deutsch-schreiben`; the owner copies
   single files into the repo. **Never `cp -r` the whole handoff folder** — it could overwrite
