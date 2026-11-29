@@ -15,4 +15,4 @@ gets a new ADR that *supersedes* the old one.
 | [0003](0003-data-versioning-with-dvc.md) | Data versioning and caching with DVC | Accepted | 2026-11-28 |
 | [0004](0004-source-authority-levels.md) | Source authority levels | Accepted | 2026-11-28 |
 | [0005](0005-claude-code-in-wsl-permissions.md) | Claude Code in WSL: permissions and private-content handling | Accepted | 2026-11-29 |
-| [0006](0006-pipeline-location-and-benchmark-reruns.md) | Pipeline location and re-runnable benchmark design | Proposed | 2026-11-29 |
+| [0006](0006-pipeline-location-and-benchmark-reruns.md) | Pipeline location and re-runnable benchmark design | Accepted | 2026-11-29 |
