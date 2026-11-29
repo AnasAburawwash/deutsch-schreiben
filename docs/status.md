@@ -67,7 +67,6 @@ Tracking now lives on the GitHub board; this table only shows the next few steps
 
 ## Open items
 
-- **Owner:** verify the 4 ground-truth YAMLs against the photos (`verified_by_owner: false`) — before Phase 2 (GitHub issue)
 - Exact title / URL of the official telc document `5010-B00-020101` (GitHub issue)
 - Open questions of later phases: see [project-brief.md](project-brief.md)
 
