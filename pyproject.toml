@@ -1,0 +1,70 @@
+[project]
+name = "deutsch-schreiben"
+version = "0.1.0"
+description = "Trace-over practice sheets for the writing part of German exams"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Anas Abdulhkim" }]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pydantic>=2.14.4",
+    "pyyaml>=6.0.4",
+]
+
+[project.scripts]
+ds = "deutsch_schreiben.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14"]
+build-backend = "uv_build"
+
+# Dependency groups (PEP 735): tool sets that are not part of the published package.
+# `uv sync` installs only `dev` (see default-groups). Others on request:
+#   uv sync --group vlm
+# Candidate groups stay empty until that candidate is implemented.
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+ocr-classic = []
+ocr-docling = []
+ocr-marker = []
+vlm = [
+    "torch>=2.14,<2.15",
+    "torchvision>=0.29,<0.30",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+# Use uv's own Python build, never the distro Python (apt may change it).
+python-preference = "only-managed"
+# Resolve the lock for the only platform we run on (WSL2 and CI: Linux x86_64).
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+# When ocr-docling and ocr-marker get libraries that cannot be installed together, add:
+# conflicts = [[{ group = "ocr-docling" }, { group = "ocr-marker" }]]
+
+# PyTorch builds for CUDA 13.0 (Blackwell, sm_120). `explicit = true`: this index is used
+# only for packages pinned to it below; everything else (incl. nvidia-* wheels) comes from PyPI.
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+torchvision = { index = "pytorch-cu130" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# Standalone stdlib scripts that predate this config; scripts/hooks/ is edit-protected.
+extend-exclude = ["scripts/"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
