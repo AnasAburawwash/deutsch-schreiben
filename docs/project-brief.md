@@ -95,7 +95,7 @@ DTZ approach for now, with a visible `format_note` in the task file and on the s
 |---|---|---|
 | Tooling | Claude Code as the agent, local Python scripts | — |
 | Environment | WSL2 Ubuntu, repo in Linux filesystem, uv, Docker Desktop, VS Code WSL | [ADR 0001](adr/0001-development-environment.md) |
-| Licensed content | Public code repo, private content repo | [ADR 0002](adr/0002-public-private-content-split.md) (Proposed) |
+| Licensed content | Public code repo, private content repo | [ADR 0002](adr/0002-public-private-content-split.md) |
 | Data versioning | DVC, local remote on USB drive | [ADR 0003](adr/0003-data-versioning-with-dvc.md) |
 | Source authority | Official > publisher > course material / third party | [ADR 0004](adr/0004-source-authority-levels.md) |
 | Rubric | From the digital telc PDF; checked by hand | — (Phase 3) |
@@ -125,5 +125,4 @@ DTZ approach for now, with a visible `format_note` in the task file and on the s
 - Exact title / URL of the official telc document `5010-B00-020101`.
 - Book page of Übungstest 2.
 - Sheet details: font, size, line spacing, one task per page?
-- Mechanism for the private content directory (ADR 0002 is *Proposed*).
 - Which B2 exam (Goethe, telc, ÖSD)?

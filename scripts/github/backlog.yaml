@@ -1,0 +1,203 @@
+# Backlog for the GitHub board. Read by scripts/github/bootstrap.py.
+# Keep issue text generic: no content, titles or quotes from licensed sources
+# (the public repo and its issues are visible to everyone, see ADR 0002).
+
+labels:
+  - {name: decision,     color: "5319e7", description: "Needs a decision, usually recorded as an ADR"}
+  - {name: owner-action, color: "fbca04", description: "Only the repository owner can do this"}
+  - {name: docs,         color: "0075ca", description: "Documentation"}
+  - {name: optional,     color: "cfd3d7", description: "Nice to have, not required for the first version"}
+
+milestones:
+  - {title: "Phase 1: Foundation",           description: "Environment, repos, ADRs, source inventory, task schema, docs"}
+  - {title: "Phase 2: Extraction",           description: "Intake step; OCR vs. vision-model benchmark; tasks in the task schema"}
+  - {title: "Phase 3: Knowledge",            description: "Unit 10 to curated references; Bewertungskriterien to rubric.yaml"}
+  - {title: "Phase 4: Generation & review",  description: "Skill (plan then text), slash command, rubric-based checks, review gate"}
+  - {title: "Phase 5: Rendering",            description: "Markdown to DOCX, sheet layout"}
+  - {title: "Phase 6: LLMOps & CI",          description: "Judge calibration, answer evaluation, GitHub Actions, README"}
+  - {title: "Phase 7: Extension (optional)", description: "Other task formats, Claude vs. local model, B2"}
+
+issues:
+  # ---------------- Phase 1: done work (closed) ----------------
+  - title: "Set up development environment (WSL2, uv, Docker, GPU)"
+    milestone: "Phase 1: Foundation"
+    closed: true
+    labels: []
+    body: |
+      WSL2 Ubuntu 24.04, uv, Docker Desktop with GPU access, VS Code via WSL.
+      See ADR 0001, `docs/setup.md`.
+  - title: "Record environment baseline"
+    milestone: "Phase 1: Foundation"
+    closed: true
+    labels: [docs]
+    body: "Versions and hardware limits are recorded in `docs/environment.md`."
+  - title: "Write project brief and ADRs 0001-0004"
+    milestone: "Phase 1: Foundation"
+    closed: true
+    labels: [docs, decision]
+    body: "Project brief, ADR template and index, ADRs 0001-0004."
+  - title: "Add pre-commit guard against licensed content"
+    milestone: "Phase 1: Foundation"
+    closed: true
+    labels: []
+    body: "`scripts/hooks/check_no_licensed_content.py` plus `.pre-commit-config.yaml`; leak test passed."
+  - title: "Set up private content repo with DVC and USB remote"
+    milestone: "Phase 1: Foundation"
+    closed: true
+    labels: []
+    body: "Private repo in `private/`, DVC remote on the USB drive, restore tests passed. See ADR 0003 and `docs/verification/`."
+  - title: "Inventory sources and add ground-truth transcriptions"
+    milestone: "Phase 1: Foundation"
+    closed: true
+    labels: []
+    body: "Source inventory with checksums and first ground-truth files (private repo)."
+  - title: "Define task schema"
+    milestone: "Phase 1: Foundation"
+    closed: true
+    labels: [docs]
+    body: "See `docs/task-schema.md`."
+  - title: "Publish both repositories on GitHub"
+    milestone: "Phase 1: Foundation"
+    closed: true
+    labels: []
+    body: "Public `deutsch-schreiben` and private `deutsch-schreiben-private`, first push of both, MIT license for the public repo."
+  - title: "Accept ADR 0002 (public code, private content)"
+    milestone: "Phase 1: Foundation"
+    closed: true
+    labels: [decision]
+    body: "Accepted after the private repo was created on GitHub."
+
+  # ---------------- Phase 1: open ----------------
+  - title: "Add the public repo to the Claude project context"
+    milestone: "Phase 1: Foundation"
+    labels: [owner-action]
+    body: "Connect the GitHub repo in the Claude project settings on claude.ai."
+  - title: "Install Claude Code in WSL and run a first session with CLAUDE.md"
+    milestone: "Phase 1: Foundation"
+    labels: []
+    body: "Next thread: install, authenticate, verify that CLAUDE.md rules are followed."
+  - title: "Verify ground-truth transcriptions against the photos"
+    milestone: "Phase 1: Foundation"
+    labels: [owner-action]
+    body: |
+      The four ground-truth files have `verified_by_owner: false`.
+      Verify them by hand and flip the flag. Required before Phase 2 benchmarking.
+  - title: "Find exact title and URL of the official mock test document 5010-B00-020101"
+    milestone: "Phase 1: Foundation"
+    labels: [owner-action, docs]
+    body: "Needed for correct source references (ADR 0004)."
+  - title: "Find the book page of practice test 2"
+    milestone: "Phase 1: Foundation"
+    labels: [owner-action, docs]
+    body: "Open item from the project brief."
+
+  # ---------------- Phase 2 ----------------
+  - title: "Write 2-3 self-made sample tasks in examples/"
+    milestone: "Phase 2: Extraction"
+    labels: []
+    body: "Follow-up of ADR 0002: the pipeline and CI must run without private content."
+  - title: "Implement intake: detect page type and extract text from digital PDFs"
+    milestone: "Phase 2: Extraction"
+    labels: []
+    body: "Digital PDFs are read directly without OCR; existing OCR layers are not trusted."
+  - title: "Preprocess scans and photos (deskew, crop, contrast)"
+    milestone: "Phase 2: Extraction"
+    labels: []
+    body: ""
+  - title: "Benchmark classical OCR pipeline vs. vision model"
+    milestone: "Phase 2: Extraction"
+    labels: [decision]
+    body: |
+      Candidates: Adobe Scan layer (baseline), Tesseract (`deu`), Docling, Marker,
+      small local VLM. Measure on schema fields; test set ordered by difficulty.
+      Result is recorded as an ADR.
+  - title: "Split pages into tasks and structure them into the task schema"
+    milestone: "Phase 2: Extraction"
+    labels: []
+    body: "One image gives 1 task; a page with tasks A and B gives 2."
+  - title: "Validate tasks (points count, recipient, register)"
+    milestone: "Phase 2: Extraction"
+    labels: []
+    body: "Format deviations are noted in `format_note`, never silently forced."
+  - title: "Duplicate check with embedding similarity"
+    milestone: "Phase 2: Extraction"
+    labels: []
+    body: "Mark likely duplicates, never delete."
+  - title: "Decide where dvc.yaml lives (public code repo vs. private content repo)"
+    milestone: "Phase 2: Extraction"
+    labels: [decision]
+    body: ""
+
+  # ---------------- Phase 3 ----------------
+  - title: "Curate unit 10 references (technique, phrase library, register rules)"
+    milestone: "Phase 3: Knowledge"
+    labels: []
+    body: "Output stays in the private repo (ADR 0002)."
+  - title: "Create rubric.yaml from the official Bewertungskriterien"
+    milestone: "Phase 3: Knowledge"
+    labels: [owner-action]
+    body: "Source is the official digital document (authority level 1). The rubric is checked by hand."
+
+  # ---------------- Phase 4 ----------------
+  - title: "Answer-generation skill (plan, then text)"
+    milestone: "Phase 4: Generation & review"
+    labels: []
+    body: "Two steps; the plan is stored and checked."
+  - title: "Slash command for generation"
+    milestone: "Phase 4: Generation & review"
+    labels: []
+    body: ""
+  - title: "Rubric-based automatic checks"
+    milestone: "Phase 4: Generation & review"
+    labels: []
+    body: "Every Leitpunkt covered, register, letter format, B1 level."
+  - title: "Review gate through the status field"
+    milestone: "Phase 4: Generation & review"
+    labels: []
+    body: "Only the owner sets `reviewed`."
+  - title: "First end-to-end run on practice test and teacher tasks"
+    milestone: "Phase 4: Generation & review"
+    labels: []
+    body: ""
+
+  # ---------------- Phase 5 ----------------
+  - title: "Decide sheet layout (font, size, line spacing, one task per page)"
+    milestone: "Phase 5: Rendering"
+    labels: [decision]
+    body: "Task in black, answer in light gray."
+  - title: "Implement build_docx.py (reviewed tasks only)"
+    milestone: "Phase 5: Rendering"
+    labels: []
+    body: ""
+
+  # ---------------- Phase 6 ----------------
+  - title: "Calibrate LLM judge on the scored learner examples"
+    milestone: "Phase 6: LLMOps & CI"
+    labels: []
+    body: "Calibration material stays private; only aggregate results are published."
+  - title: "Answer evaluation harness"
+    milestone: "Phase 6: LLMOps & CI"
+    labels: []
+    body: ""
+  - title: "GitHub Actions CI using examples only"
+    milestone: "Phase 6: LLMOps & CI"
+    labels: []
+    body: "CI must never need private content."
+  - title: "Portfolio README with architecture and results"
+    milestone: "Phase 6: LLMOps & CI"
+    labels: [docs]
+    body: ""
+
+  # ---------------- Phase 7 ----------------
+  - title: "Native support for other task formats"
+    milestone: "Phase 7: Extension (optional)"
+    labels: [optional]
+    body: 'Example: "choose 3 of 4 points, about 40 words".'
+  - title: "Compare Claude with a local model for answer quality"
+    milestone: "Phase 7: Extension (optional)"
+    labels: [optional]
+    body: ""
+  - title: "Choose a B2 exam (Goethe, telc, ÖSD) and add configuration"
+    milestone: "Phase 7: Extension (optional)"
+    labels: [optional, decision]
+    body: ""

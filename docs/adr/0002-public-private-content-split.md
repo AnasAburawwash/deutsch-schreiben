@@ -1,7 +1,7 @@
 # 0002. Public code, private licensed content
 
-- **Status:** Proposed *(the split is agreed; the mechanism below is still to be confirmed)*
-- **Date:** 2026-11-28
+- **Status:** Accepted
+- **Date:** 2026-11-28 *(accepted 2026-11-29, after both repositories were created on GitHub)*
 - **Deciders:** Anas Abdulhkim
 
 ## Context
@@ -30,7 +30,7 @@ project, including CI.
 - Cons: the public repo references a URL others cannot clone; submodules add
   friction; CI checkout fails without extra credentials.
 
-### C — Separate private repo, checked out into a git-ignored folder *(proposed)*
+### C — Separate private repo, checked out into a git-ignored folder *(chosen)*
 - Public repo ignores `private/`. The private repo is cloned to that path.
 - Code finds content via a setting (default `./private`, overridable by an
   environment variable, e.g. `DS_PRIVATE_DIR`).
@@ -45,7 +45,7 @@ project, including CI.
 
 ## Decision
 
-Option C (proposed): public code repository plus a separate private content
+Option C: public code repository plus a separate private content
 repository cloned into the git-ignored `private/` directory.
 
 ## Consequences
@@ -55,4 +55,10 @@ repository cloned into the git-ignored `private/` directory.
 - Negative: two repositories; sample tasks must be written by hand.
 - Guard rails: `.gitignore` excludes `private/`, inbox and source scans; consider a
   pre-commit check that blocks files from those paths.
-- Follow-up: confirm mechanism; create the private repo; write 2–3 sample tasks.
+- Scope of the private repo: it holds only DVC pointer files, the source inventory
+  and curated or derived text such as ground-truth transcriptions. Raw scans, photos and
+  PDFs are never committed to git; they exist only in the DVC cache and on the DVC remote
+  (USB drive) — see [ADR 0003](0003-data-versioning-with-dvc.md).
+- Done: private repo created and pushed (`deutsch-schreiben-private`, GitHub, private).
+- Follow-up: write 2–3 sample tasks in `examples/` so the pipeline and CI run without
+  private content (tracked as a GitHub issue).
