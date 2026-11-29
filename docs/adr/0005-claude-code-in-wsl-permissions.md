@@ -1,6 +1,6 @@
 # 0005. Claude Code in WSL: permissions and private-content handling
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-11-29
 - **Deciders:** Anas Abdulhkim
 
