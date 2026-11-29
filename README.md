@@ -35,6 +35,7 @@ Besides being a real tool for exam preparation, the project is a practical study
 
 | Document | Purpose |
 |---|---|
+| [docs/status.md](docs/status.md) | Current state, next steps, open items |
 | [docs/project-brief.md](docs/project-brief.md) | Goals, scope, sources, architecture, phases |
 | [docs/adr/](docs/adr/) | Architecture Decision Records — *why* things are built this way |
 | [docs/task-schema.md](docs/task-schema.md) | Structure of a task file |
