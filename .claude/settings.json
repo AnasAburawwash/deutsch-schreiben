@@ -19,6 +19,8 @@
       "Read(~/.config/gh/**)",
       "Read(./.env)",
       "Read(./.env.*)",
+      "Read(./sources/**)",
+      "Read(./private/runs/**)",
 
       "Edit(./.pre-commit-config.yaml)",
       "Edit(./scripts/hooks/**)",
