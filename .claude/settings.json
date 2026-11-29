@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(pre-commit run*)",
+      "Bash(uv run *)"
+    ],
+    "ask": [
+      "Bash(git add *)",
+      "Bash(rm *)"
+    ],
+    "deny": [
+      "Read(./private/sources/**)",
+      "Read(./private/.dvc/cache/**)",
+      "Read(/mnt/d/**)",
+      "Read(~/.config/gh/**)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+
+      "Edit(./.pre-commit-config.yaml)",
+      "Edit(./scripts/hooks/**)",
+      "Edit(./.claude/**)",
+
+      "Bash(git commit*)",
+      "Bash(git * commit*)",
+      "Bash(git push*)",
+      "Bash(git * push*)",
+      "Bash(git config *hooksPath*)",
+      "Bash(pre-commit uninstall*)",
+
+      "Bash(dvc gc*)",
+      "Bash(dvc remove*)",
+      "Bash(dvc destroy*)",
+      "Bash(rm -rf *private*)"
+    ]
+  }
+}

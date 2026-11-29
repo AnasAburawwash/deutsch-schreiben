@@ -35,6 +35,30 @@ Phase 1 — Foundation. See the phase table in `docs/project-brief.md`.
 - **Language:** code, docs, ADRs, commits and issues in English;
   exam content (tasks, answers, phrases) in German.
 
+## Private content and the commit guard
+
+- `private/` is a **separate git repository** (with DVC), ignored by this repo
+  (ADR 0002, ADR 0003). The raw scans, photos and PDFs in `private/sources/` are
+  **off limits**: do not read, open, OCR or copy them. Permission rules block this
+  in `.claude/settings.json`; do not work around a block with `cat`, `python`,
+  `cp` or similar — report it instead.
+- Curated text in `private/` (`ground-truth/`, `sources.yaml`) may be read when a
+  task needs it. Never quote it in public files, examples, tests, issues or
+  commit messages.
+- The USB drive (DVC remote) holds the only copy of the raw files. Never run
+  `dvc gc`, `dvc remove`, `dvc destroy`, or delete anything under `private/`.
+- **Stage only, never commit or push** — in this repo or in `private/`. The owner
+  commits. Before proposing a commit:
+  1. run `git status` and check that no path under `private/` or any scan, photo,
+     PDF or `.docx` is staged;
+  2. run `pre-commit run` and show the result;
+  3. propose the commit message (short imperative subject, `Refs #<issue>`).
+- Never use `--no-verify`, never edit `.pre-commit-config.yaml`,
+  `scripts/hooks/` or `.claude/`. If the guard blocks a file, report it and
+  stop; the owner decides.
+- If a command is denied by a permission rule, do not look for another way
+  to get the same result. Ask.
+
 ## Environment
 
 - Runs in **WSL2 (Ubuntu 24.04)**; the repo lives in the Linux filesystem
@@ -44,6 +68,9 @@ Phase 1 — Foundation. See the phase table in `docs/project-brief.md`.
 - Services (e.g. LanguageTool) run via **Docker Compose** with pinned image versions.
 - GPU: RTX 5060 Ti (8 GB, ~5 GB usable). PyTorch must be a build for CUDA ≥ 12.8
   (Blackwell). Never install an NVIDIA driver or CUDA toolkit inside WSL.
+- Edit files directly in this repo. The old Windows handoff folder
+  (`C:\Projects\deutsch-schreiben`) is only a fallback for files made in
+  claude.ai chats; never read from or write to `/mnt/c`.
 - Details: `docs/setup.md`, `docs/environment.md`.
 
 ## Conventions
