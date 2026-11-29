@@ -79,11 +79,12 @@ Raw output was read in the session; the lines quoted above are verbatim.
 ## Conclusions for ADR 0006
 
 - The private `dvc.yaml` can depend directly on public code (`../src/...`) and on the
-  public `params.yaml` (`../params.yaml:metrics`). The `code_version` fallback stage is
-  **not needed**.
-- Folder deps on code also count `__pycache__` (T2). The ADR accepts the occasional
-  extra run this causes, since the per-page store makes it cheap, and keeps the
-  `code_version` stage as a fallback.
+  public `params.yaml` (`../params.yaml:metrics`). The `code_version` stage is
+  not needed for that; it stays only as the fallback for T2.
+- Folder deps on code also count `__pycache__` (T2). **Chosen mitigation:** stage
+  commands are prefixed with `PYTHONDONTWRITEBYTECODE=1`, so stage runs write no
+  bytecode into `src/`. The `code_version` stage is the documented fallback.
+  *Not tested yet* — to be checked when the first real stage exists.
 - `foreach` + `persist: true` + a content-addressed key gives per-page caching
   inside DVC (T4, T5). Stale entries and `--force` behaviour (T5b, T5c) are known limits.
 - A public `dvc init` at the repo root does not interfere with `private/` (T6). Listing

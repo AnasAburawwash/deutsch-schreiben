@@ -73,7 +73,7 @@ Constraints:
 **a — Direct deps on `../src/...` and `../params.yaml`** *(chosen)*: tested, DVC accepts
 both and stores relative paths in `dvc.lock`.
 **b — Fallback:** a `code_version` stage with `always_changed: true` that writes a hash of
-the code. It is not needed, because option a works.
+the code. Documented fallback in case the `__pycache__` mitigation (section 3) is not enough.
 
 ## Decision
 
@@ -81,7 +81,7 @@ the code. It is not needed, because option a works.
 
 Option C. All logic lives in the package `src/deutsch_schreiben` behind one CLI (`ds`).
 Stage commands are one-liners, e.g.
-`uv run --project .. ds ocr --candidate ${key} --pages runs/pages --out runs/ocr/${key}`.
+`PYTHONDONTWRITEBYTECODE=1 uv run --project .. ds ocr --candidate ${key} --pages runs/pages --out runs/ocr/${key}`.
 Stage names and CLI arguments are identical in both pipelines. The public `dvc.yaml` is
 the reference, and the private one differs only in paths and candidates.
 
@@ -128,12 +128,16 @@ rules are:
 | `render` | `testset.json`, source files, `params: render` | per-page images + index, `persist: true`, keyed by source sha256 + page + renderer version + settings | pages added/removed, settings changed |
 | `ocr@<c>` | page index, engine code, `params: candidates.<c>` | `runs/ocr/<c>/`, `persist: true`, one JSON per page + `index.json` | pages added/removed, code or this candidate's settings changed; **only new keys are computed** |
 | `structure@<c>` | OCR index, structuring code | per-page structured tasks (persisted store if expensive) | as above |
-| `score@<c>` | `testset.json`, truth files, structured output, `params: metrics` | aggregate scores + per-item details | anything above changed: **always scores the full test set** |
+| `score@<c>` | `testset.json`, truth files, structured output, `params: metrics` | aggregate scores (input to `report`); per-item details in `runs/score/<c>/` (owner only) | anything above changed: **always scores the full test set** |
 | `report` | all scores | `latest.json`, `latest.md`, history entry | any score changed |
 
 `testset.json` only lists which pages are in the set (identity, not text). Editing
 ground-truth text therefore re-runs scoring, but OCR only re-runs when a page is added
 or removed.
+
+Per-item score details (which field was wrong, diffs) are written to
+`runs/score/<candidate>/`. That folder is for the owner only and is covered by the deny
+rule `Read(./private/runs/**)`. `reports/benchmark/` holds aggregates only.
 
 **Per-page cache key:**
 `sha256(image bytes ‖ engine ‖ engine_version ‖ canonical-JSON(preprocess + settings) ‖ cache_salt)`.
@@ -143,9 +147,12 @@ candidate folder. `dvc repro --force` does **not** clear a persisted store.
 
 **Code dependencies:** each stage depends on the subpackage folder it uses (e.g.
 `../src/deutsch_schreiben/ocr/`) and on `../uv.lock` (library versions). Python
-`__pycache__` files inside those folders count as changes. This causes occasional
-extra runs, which are harmless and cheap because of the per-page store. If this gets
-noisy, switch to fallback b.
+`__pycache__` files inside those folders would count as changes (verified, T2).
+Mitigation: every stage command starts with `PYTHONDONTWRITEBYTECODE=1`, so stage runs
+do not write `__pycache__` into `src/` and do not trigger re-runs. The prefix covers only
+stage runs: pytest or an editor importing `src/` can still write `__pycache__` unless
+the variable is set for them too. The `code_version` stage (option b) is the documented
+fallback.
 
 ### 4. Test-set discovery
 
