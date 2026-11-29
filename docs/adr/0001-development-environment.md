@@ -68,6 +68,8 @@ the WSL extension.
   reproducible Python environments via `uv.lock`.
 - Negative: the Claude desktop app cannot attach folders inside WSL; files prepared in
   chat are handed over via a Windows folder and copied in (one-time, Phase 1).
+  *Update 2026-11-29: Claude Code now runs inside WSL and edits the repo directly;
+  the handoff folder is only a fallback — see [ADR 0005](0005-claude-code-in-wsl-permissions.md).*
 - **No NVIDIA driver or CUDA toolkit inside WSL** — the Windows driver is shared.
   PyTorch wheels ship their own CUDA runtime.
 - RTX 50 series (Blackwell) requires a PyTorch build for **CUDA ≥ 12.8**; older

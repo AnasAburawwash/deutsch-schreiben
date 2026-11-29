@@ -4,7 +4,7 @@
 
 ## Current phase
 
-**Phase 1 — Foundation** (≈ 95 %). Next thread: **Claude Code in WSL**.
+**Phase 1 — Foundation** (done except the open items below). Next: **Phase 2 — Extraction**.
 
 ## Done
 
@@ -14,7 +14,7 @@
 - Baseline recorded in [environment.md](environment.md); steps in [setup.md](setup.md)
 
 ### Public repo `~/projects/deutsch-schreiben`
-- Docs: README, CLAUDE.md, project brief, task schema, ADRs 0001–0004
+- Docs: README, CLAUDE.md, project brief, task schema, ADRs 0001–0005
 - `.pre-commit-config.yaml` (hooks pinned to v6.0.0) + guard
   `scripts/hooks/check_no_licensed_content.py` — leak test passed
 - `.gitignore` excludes `private/`
@@ -45,14 +45,23 @@
 
 ### Claude project
 - Project "deutsch-schreiben" with instructions; handoff folder linked as context
+- Public GitHub repo (`main`) synced as a source of the Claude project
+
+### Claude Code
+- Claude Code 2.1.332 in WSL (native installer, `stable` channel); VS Code extension in WSL
+- `.claude/settings.json` (permission rules) and a private-content/guard section in
+  `CLAUDE.md`, committed in `544966b`
+- Verified: Read of a dummy file in `private/sources/` is refused; the guard blocks a
+  staged PDF. Not tested: whether a shell command can read a denied path
+- Decisions and limits: [ADR 0005](adr/0005-claude-code-in-wsl-permissions.md) (Proposed)
+- Steps: [setup.md](setup.md), section 8
 
 ## Next steps
 
 | # | Step | Thread |
 |---|---|---|
-| 1 | Add the public GitHub repo to the Claude project context (claude.ai project settings) | owner, any time |
-| 2 | Install Claude Code in WSL; first session with CLAUDE.md | Claude Code in WSL |
-| 3 | Phase 2 — Extraction: start with sample tasks in `examples/` and the OCR benchmark | later |
+| 1 | Review and accept ADR 0005; follow-ups listed there (shell read test, sandbox/hook, version in `environment.md`) | owner |
+| 2 | Phase 2 — Extraction: start with sample tasks in `examples/` and the OCR benchmark | next |
 
 Tracking now lives on the GitHub board; this table only shows the next few steps.
 
@@ -69,11 +78,13 @@ Tracking now lives on the GitHub board; this table only shows the next few steps
   generic (no licensed content).
 - **Private repo scope:** the USB drive holds the only copy of the raw licensed files (DVC remote).
 
-- **Handoff workflow:** Claude writes to `C:\Projects\deutsch-schreiben`; the owner copies
+- **Handoff workflow (fallback only):** repo changes are made by Claude Code in WSL. Files
+  made in claude.ai chats still arrive in `C:\Projects\deutsch-schreiben`; the owner copies
   single files into the repo. **Never `cp -r` the whole handoff folder** — it could overwrite
-  newer repo files (e.g. `private/`).
+  newer repo files (e.g. `private/`). No licensed content in that folder.
 - Files sent through chat or handoff may be **re-encoded** (images): compute checksums
   only from the stored file.
-- Claude cannot write `.pre-commit-config.yaml` (blocked by the tool) — the owner edits it.
+- **Claude Code is stage-only:** it may not commit or push, and may not edit
+  `.pre-commit-config.yaml`, `scripts/hooks/` or `.claude/` (deny rules) — the owner does.
 - USB drive not visible in WSL: `sudo mkdir -p /mnt/d && sudo mount -t drvfs D: /mnt/d`
 - `rm` on `/mnt/c/...` is permanent (no Recycle Bin).

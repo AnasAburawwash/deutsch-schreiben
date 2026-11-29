@@ -97,6 +97,39 @@ from any project environment (like `pipx`).
 
 *Added once `pyproject.toml` exists (Phase 2).*
 
+## 8. Claude Code
+
+Decisions and limits: [ADR 0005](adr/0005-claude-code-in-wsl-permissions.md).
+Install **inside Ubuntu**, not in PowerShell.
+
+```bash
+echo "${ANTHROPIC_API_KEY:-unset}"                 # must print "unset" (see Troubleshooting)
+curl -fsSL https://claude.ai/install.sh | bash -s stable
+claude --version
+claude doctor
+```
+
+The native installer puts the binary in `~/.local/bin` and updates itself in the
+background; `stable` is the release channel. Log in with your Claude account on the
+first start of `claude`.
+
+VS Code (opened with `code .` from the repo, bottom-left shows "WSL: Ubuntu"): install the
+**Claude Code** extension in the WSL context ("Install in WSL: Ubuntu"). The extension
+brings its own copy of the binary; it is separate from the `claude` in the terminal.
+
+The permission rules live in `.claude/settings.json` (committed). Personal overrides go
+into `.claude/settings.local.json` (git-ignored). Check the active rules with
+`/permissions` inside Claude Code.
+
+**Verify the rules** (after install or after changing the settings):
+
+1. Create a dummy file `private/sources/_denytest.txt` in a normal terminal. In Claude Code,
+   ask it to read that file — the Read tool must be refused. Delete the dummy file afterwards.
+2. In a normal terminal, `touch x.pdf && git add x.pdf && git commit -m "test guard"` must be
+   blocked by the guard. Clean up with `git restore --staged x.pdf && rm x.pdf`.
+
+Claude Code only stages changes; the owner runs `git commit` and `git push`.
+
 ## Troubleshooting
 
 | Symptom | Cause / fix |
@@ -105,3 +138,6 @@ from any project environment (like `pipx`).
 | `source ~/.local/bin/env: No such file` after installing uv | Harmless; recent installers don't create it. `~/.local/bin` is already on PATH |
 | PyTorch: "no kernel image is available" | PyTorch build too old for RTX 50 series; install a build for CUDA ≥ 12.8 |
 | Slow installs / git in the repo | Repo is under `/mnt/c`; move it to `~/projects` |
+| `claude: command not found` | `~/.local/bin` not on PATH: `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc` |
+| `claude` works in the terminal but not in the VS Code extension, or the reverse | They are two separate installs; check both |
+| Billed per use although you have a subscription | `ANTHROPIC_API_KEY` is set and takes precedence; unset it |
